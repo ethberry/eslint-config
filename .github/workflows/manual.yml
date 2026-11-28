@@ -3,6 +3,15 @@ name: Manual release Publish
 
 on:
   workflow_dispatch:
+    inputs:
+      # always explicit and never a major: a breaking change ships as a minor
+      bump:
+        description: "Version bump (minor or patch; a breaking change ships as a minor)"
+        type: choice
+        required: true
+        options:
+          - patch
+          - minor
 
 jobs:
   user-publish:
@@ -39,7 +48,9 @@ jobs:
         run: npm whoami --registry=https://npm.pkg.github.com/
 
       - name: Version by NPM
-        run: npm version patch -m "[Manual release] [skip ci] %s"
+        run: npm version "$BUMP" -m "[Manual release] [skip ci] %s"
+        env:
+          BUMP: ${{ inputs.bump }}
 
       - uses: JS-DevTools/npm-publish@v4
         with:
