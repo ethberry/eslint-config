@@ -4,7 +4,7 @@ This is sharable ESLint config which we use across of all our repositories. It i
 
 ### Requirements
 
-- **ESLint 9** (flat config) and **Node.js** `>=22` (see `engines` in `package.json`).
+- **ESLint 9** (flat config) and **Node.js** `>=26` (see `engines` in `package.json`).
 - **Flat config only** — use `eslint.config.mjs` (or `.js` / `.cjs`). Legacy `.eslintrc` is not supported by this preset layout.
 
 ### Prettier at lint time
