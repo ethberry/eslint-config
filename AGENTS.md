@@ -33,4 +33,4 @@ The presets are type-checked (`typescript-eslint`): a consumer adds the `parserO
 
 ## Docs
 
-Usage is in `README.md`. Rules are in `.claude/rules/`, synced from the shared agent kit.
+Usage is in `README.md`; notes in `docs/README.md` (publishing). Rules are in `.claude/rules/`, synced from the shared agent kit.
