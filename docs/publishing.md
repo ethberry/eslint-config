@@ -9,6 +9,12 @@ How `@ethberry/eslint-config` is versioned and released.
 - The package's ESLint, plugins, Prettier and TypeScript are ordinary `dependencies` with exact versions: a consumer installs only this package and its own `eslint.config.mjs`.
 - `engines.node` is the organisation's runtime (Node 26).
 
+## Rules that report in consumers
+
+A stricter rule reports in every repository that adopts the release. Before such a release, the hits are counted in
+the consumers (the rule alone, read-only), and a rule with many hits starts as a warning, turned into an error by a
+later patch once the consumers have fixed theirs. `react-hooks/exhaustive-deps` is such a warning.
+
 ## Versions
 
 - The 5.x line is ESLint 9. 6.x is ESLint 10, which `eslint-plugin-react` does not support yet; a fix to the shared config ships as a 5.x patch.

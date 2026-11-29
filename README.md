@@ -41,6 +41,14 @@ The TS presets resolve imports with `eslint-import-resolver-typescript` (then no
 packages with only `exports` resolve. A repository with several tsconfigs sets
 `settings["import/resolver"].typescript.project` in its own config.
 
+### React hooks
+
+The `jsx` and `tsx` presets check React hooks on `.jsx` / `.tsx` files with `eslint-plugin-react-hooks`:
+`react-hooks/rules-of-hooks` is an error (a hook after an early return, in a condition, or outside a component or a
+custom hook) and `react-hooks/exhaustive-deps` a warning (an incomplete dependency list of `useEffect`, `useMemo`,
+`useCallback`). `.ts` files are not checked: the `tsx` preset also lints Nest backends, whose `useContainer` and
+Playwright's `use` are not React hooks.
+
 ### Test presets
 
 `tests/jest.mjs` and `tests/testing-library.mjs` apply to both test suffixes, `*.spec.*` and `*.test.*`.
