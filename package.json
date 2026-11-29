@@ -63,5 +63,5 @@
   "sideEffects": false,
   "title": "EthBerry ESLint config",
   "type": "module",
-  "version": "5.0.14"
+  "version": "5.1.0"
 }
