@@ -5,7 +5,7 @@ How `@ethberry/eslint-config` is versioned and released.
 ## What is published
 
 - Plain source, no build step (`build` is a no-op): `index.mjs`, `presets/*.mjs`, `rules/*.mjs`, `tests/*.mjs`, each listed in `exports`. There is no `files` field, so everything not ignored by git goes into the tarball.
-- `publishConfig.registry` is GitHub Packages and `publishConfig.tag` is `5x`. The workflow publishes with `JS-DevTools/npm-publish` without a `tag` input; which dist-tag a release really gets (`5x` or the action's `latest`) is not checked yet.
+- Every release of the 5.x line goes out under the dist-tag `5x` on both registries, never `latest` (`latest` is the 6.x line). `publishConfig.tag` is `5x`, and both `JS-DevTools/npm-publish` steps pass `tag: "5x"` explicitly, since the action's own default is `latest`.
 - The package's ESLint, plugins, Prettier and TypeScript are ordinary `dependencies` with exact versions: a consumer installs only this package and its own `eslint.config.mjs`.
 - `engines.node` is the organisation's runtime (Node 26).
 
@@ -27,7 +27,8 @@ later patch once the consumers have fixed theirs. `react-hooks/exhaustive-deps` 
 1. installs (`npm ci`) on Node 26 and runs the no-op build;
 2. authenticates to GitHub Packages, runs `npm version <bump>` with the commit message `[Manual release] [skip ci] <version>` and a `v<version>` tag;
 3. publishes to GitHub Packages, then to npmjs (public);
-4. pushes the version commit and the tag to `main`.
+4. pushes the version commit and the tag to `main`;
+5. checks the dist-tags on both registries: `5x` must be the new version and `latest` must not be; otherwise the run fails, and the tags are fixed by hand (`npm dist-tag add` / `rm`).
 
 Secrets the workflow reads: `GITHUBTOKEN`, `GITHUBUSER`, `GITHUBEMAIL` (GitHub Packages and git), `NPM_TOKEN`, `NPM_USER`, `NPM_EMAIL` (npmjs).
 

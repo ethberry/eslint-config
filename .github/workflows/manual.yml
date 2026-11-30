@@ -52,10 +52,12 @@ jobs:
         env:
           BUMP: ${{ inputs.bump }}
 
+      # the 5.x line is published under the 5x dist-tag, never latest (latest is the 6.x line)
       - uses: JS-DevTools/npm-publish@v4
         with:
           token: ${{ secrets.GITHUBTOKEN }}
           registry: "https://npm.pkg.github.com"
+          tag: "5x"
           ignore-scripts: true
 
       - name: Authenticate Registry & Configure Git User
@@ -79,10 +81,21 @@ jobs:
         with:
           registry: "https://registry.npmjs.org"
           token: ${{ secrets.NPM_TOKEN }}
+          tag: "5x"
           ignore-scripts: true
 
       - name: Git push
         run: git push --no-verify && git push --tags --no-verify
         env:
           GITHUBTOKEN: ${{ secrets.GITHUBTOKEN }}
+
+      - name: Check the dist-tags (5x is the release, latest is not)
+        run: |
+          V=$(node -p "require('./package.json').version")
+          for R in https://npm.pkg.github.com https://registry.npmjs.org; do
+            T5=$(npm view @ethberry/eslint-config@5x version --registry=$R)
+            TL=$(npm view @ethberry/eslint-config@latest version --registry=$R)
+            echo "$R: release $V, 5x $T5, latest $TL"
+            if [ "$T5" != "$V" ] || [ "$TL" = "$V" ]; then echo "wrong dist-tag on $R"; exit 1; fi
+          done
 
