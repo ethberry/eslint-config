@@ -21,7 +21,7 @@ The presets are type-checked (`typescript-eslint`): a consumer adds the `parserO
 
 - Base branch: `main`.
 - Install: `npm ci`.
-- Lint: `npm run lint`. Build: none (`build` is a no-op).
+- Lint: `npm run lint` (`eslint . --fix`: it fixes by design, ADR 0001). Build: none (`build` is a no-op).
 - Release: `gh workflow run manual.yml --repo ethberry/eslint-config --ref main -f bump=patch|minor` (required; never a major, a breaking change ships as a minor). The workflow runs `npm version` and publishes to GitHub Packages and to npmjs (public).
 
 ## Gotchas
