@@ -28,7 +28,6 @@ The presets are type-checked (`typescript-eslint`): a consumer adds the `parserO
 
 - The 5.x line stays on ESLint 9: 6.x is ESLint 10, which `eslint-plugin-react` does not support yet. A fix ships as a 5.x patch (`versions` rule).
 - Every repository of the organisation lints with this config: a stricter rule is a change in all of them.
-- A public repository: the four session files (`docs/now.md`, `plan.md`, `questions.md`, `missing.md`) stay local, listed in `.git/info/exclude`.
 - Dependency versions change only through Renovate.
 
 ## Docs
