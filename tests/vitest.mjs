@@ -11,6 +11,12 @@ export default [
       ...vitestPlugin.configs.recommended.rules,
       "vitest/no-focused-tests": "error",
       "vitest/valid-expect": "error",
+      // backend e2e assert through make*Request helpers (makeRequest, makePostRequest, makeSignRequest …), which call
+      // supertest's .expect(status)
+      "vitest/expect-expect": [
+        "error",
+        { assertFunctionNames: ["expect", "make*Request"] },
+      ],
     },
   },
 ];

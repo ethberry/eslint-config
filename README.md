@@ -53,6 +53,10 @@ Playwright's `use` are not React hooks.
 
 One block per test runner the organization uses; a committed `.only` fails lint in each.
 
+In `tests/vitest.mjs`, `vitest/expect-expect` counts a call to `expect` or to a `make*Request` helper (`makeRequest`,
+`makePostRequest`, `makeSignRequest` …: backend e2e helpers that run supertest's `.expect(status)`) as the test's
+assertion.
+
 | Block                       | Runner                                                                                       | Files                                                          |
 | --------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `tests/vitest.mjs`          | Vitest (unit tests); no globals: specs import `describe`, `it`, `expect`, `vi` from `vitest` | `*.spec.*`, `*.test.*`                                         |
