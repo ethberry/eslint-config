@@ -51,9 +51,15 @@ Playwright's `use` are not React hooks.
 
 ### Test presets
 
-`tests/vitest.mjs`, `tests/jest.mjs` and `tests/testing-library.mjs` apply to both test suffixes, `*.spec.*` and
-`*.test.*`. `vitest/no-focused-tests` (and `jest/no-focused-tests`) is an error: a committed `.only` fails lint.
-`tests/vitest.mjs` sets no globals: specs import `describe`, `it`, `expect` and `vi` from `vitest`.
+One block per test runner the organization uses; a committed `.only` fails lint in each.
+
+| Block | Runner | Files |
+| --- | --- | --- |
+| `tests/vitest.mjs` | Vitest (unit tests); no globals: specs import `describe`, `it`, `expect`, `vi` from `vitest` | `*.spec.*`, `*.test.*` |
+| `tests/jest.mjs` | Jest, only while a repository moves to Vitest | `*.spec.*`, `*.test.*` |
+| `tests/mocha.mjs` | Mocha, also Hardhat 3 (`hardhat test mocha`) | see the block |
+| `tests/playwright.mjs` | Playwright end-to-end specs | `test/**/*.{spec,test}.*`; override `files` for another layout |
+| `tests/testing-library.mjs` | React Testing Library queries, next to the unit-test block | `*.spec.*`, `*.test.*` |
 
 ### Usage
 

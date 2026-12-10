@@ -90,12 +90,18 @@ jobs:
           GITHUBTOKEN: ${{ secrets.GITHUBTOKEN }}
 
       - name: Check the dist-tags (5x is the release, latest is not)
+        # a registry shows a new dist-tag a while after the publish: wait for it, up to 5 minutes per registry
         run: |
           V=$(node -p "require('./package.json').version")
           for R in https://npm.pkg.github.com https://registry.npmjs.org; do
-            T5=$(npm view @ethberry/eslint-config@5x version --registry=$R)
-            TL=$(npm view @ethberry/eslint-config@latest version --registry=$R)
-            echo "$R: release $V, 5x $T5, latest $TL"
-            if [ "$T5" != "$V" ] || [ "$TL" = "$V" ]; then echo "wrong dist-tag on $R"; exit 1; fi
+            for TRY in $(seq 1 30); do
+              T5=$(npm view @ethberry/eslint-config@5x version --registry=$R)
+              TL=$(npm view @ethberry/eslint-config@latest version --registry=$R)
+              echo "$R (try $TRY): release $V, 5x $T5, latest $TL"
+              if [ "$T5" = "$V" ] && [ "$TL" != "$V" ]; then break; fi
+              if [ "$TL" = "$V" ]; then echo "latest points at the 5.x release on $R"; exit 1; fi
+              if [ "$TRY" = 30 ]; then echo "5x is not $V on $R"; exit 1; fi
+              sleep 10
+            done
           done
 
