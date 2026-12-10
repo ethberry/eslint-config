@@ -10,6 +10,7 @@
   "dependencies": {
     "@eslint/js": "9.39.5",
     "@stylistic/eslint-plugin": "6.0.1",
+    "@vitest/eslint-plugin": "1.6.27",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.1.9",
     "eslint-import-resolver-typescript": "4.4.6",
@@ -42,7 +43,8 @@
     "./presets/tsx.mjs": "./presets/tsx.mjs",
     "./tests/jest.mjs": "./tests/jest.mjs",
     "./tests/mocha.mjs": "./tests/mocha.mjs",
-    "./tests/testing-library.mjs": "./tests/testing-library.mjs"
+    "./tests/testing-library.mjs": "./tests/testing-library.mjs",
+    "./tests/vitest.mjs": "./tests/vitest.mjs"
   },
   "keywords": [],
   "license": "MIT",
