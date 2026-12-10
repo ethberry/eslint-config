@@ -18,7 +18,7 @@ Import and plugin order in TS presets puts **`import` rules before `prettier`**,
 These presets use `typescript-eslint` **type-checked** configs. Merge a block that sets parser options for your project root, for example:
 
 ```js
-import {defineConfig} from "eslint/config";
+import { defineConfig } from "eslint/config";
 import typescriptRules from "./presets/ts.mjs";
 
 export default defineConfig([
@@ -53,20 +53,20 @@ Playwright's `use` are not React hooks.
 
 One block per test runner the organization uses; a committed `.only` fails lint in each.
 
-| Block | Runner | Files |
-| --- | --- | --- |
-| `tests/vitest.mjs` | Vitest (unit tests); no globals: specs import `describe`, `it`, `expect`, `vi` from `vitest` | `*.spec.*`, `*.test.*` |
-| `tests/jest.mjs` | Jest, only while a repository moves to Vitest | `*.spec.*`, `*.test.*` |
-| `tests/mocha.mjs` | Mocha, also Hardhat 3 (`hardhat test mocha`) | see the block |
-| `tests/playwright.mjs` | Playwright end-to-end specs | `test/**/*.{spec,test}.*`; override `files` for another layout |
-| `tests/testing-library.mjs` | React Testing Library queries, next to the unit-test block | `*.spec.*`, `*.test.*` |
+| Block                       | Runner                                                                                       | Files                                                          |
+| --------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `tests/vitest.mjs`          | Vitest (unit tests); no globals: specs import `describe`, `it`, `expect`, `vi` from `vitest` | `*.spec.*`, `*.test.*`                                         |
+| `tests/jest.mjs`            | Jest, only while a repository moves to Vitest                                                | `*.spec.*`, `*.test.*`                                         |
+| `tests/mocha.mjs`           | Mocha, also Hardhat 3 (`hardhat test mocha`)                                                 | see the block                                                  |
+| `tests/playwright.mjs`      | Playwright end-to-end specs                                                                  | `test/**/*.{spec,test}.*`; override `files` for another layout |
+| `tests/testing-library.mjs` | React Testing Library queries, next to the unit-test block                                   | `*.spec.*`, `*.test.*`                                         |
 
 ### Usage
 
 `eslint.config.mjs`
 
 ```js
-import {defineConfig} from "eslint/config";
+import { defineConfig } from "eslint/config";
 import typescriptRules from "./presets/tsx.mjs";
 
 export default defineConfig([...typescriptRules]);

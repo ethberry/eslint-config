@@ -1,16 +1,9 @@
 {
-  "extends": [
-    "github>ethberry/renovate-config"
-  ],
-  "baseBranchPatterns": [
-    "main"
-  ],
+  "extends": ["github>ethberry/renovate-config"],
+  "baseBranchPatterns": ["main"],
   "packageRules": [
     {
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
+      "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     }
   ]
