@@ -54,9 +54,12 @@ export default [
           selector: "interface",
           format: ["PascalCase"],
           prefix: ["I"],
+          // third-party interfaces a module augmentation (`declare module "…" { interface X {} }`) must name as they
+          // are: NodeJS ProcessEnv, the DOM Window, vitest's ProvidedContext (provide / inject). The rule has no selector
+          // for "inside declare module", so the names are listed.
           filter: {
             match: false,
-            regex: "^(ProcessEnv|Window)$",
+            regex: "^(ProcessEnv|Window|ProvidedContext)$",
           },
         },
       ],
