@@ -51,8 +51,9 @@ Playwright's `use` are not React hooks.
 
 ### Test presets
 
-`tests/jest.mjs` and `tests/testing-library.mjs` apply to both test suffixes, `*.spec.*` and `*.test.*`.
-`jest/no-focused-tests` is an error: a committed `.only` fails lint.
+`tests/vitest.mjs`, `tests/jest.mjs` and `tests/testing-library.mjs` apply to both test suffixes, `*.spec.*` and
+`*.test.*`. `vitest/no-focused-tests` (and `jest/no-focused-tests`) is an error: a committed `.only` fails lint.
+`tests/vitest.mjs` sets no globals: specs import `describe`, `it`, `expect` and `vi` from `vitest`.
 
 ### Usage
 

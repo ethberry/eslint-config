@@ -13,7 +13,7 @@ Below level 1: a development dependency of every package and application reposit
 | `index.mjs` | the package entry |
 | `presets/js.mjs`, `jsx.mjs`, `ts.mjs`, `tsx.mjs` | the presets a consumer spreads into its `eslint.config.mjs` |
 | `rules/*.mjs` | rule groups the presets combine (common, import, node, prettier, promise, react, typescript) |
-| `tests/*.mjs` | test-framework blocks (jest, mocha, testing-library) |
+| `tests/*.mjs` | test-framework blocks (vitest, jest, mocha, testing-library) |
 
 The presets are type-checked (`typescript-eslint`): a consumer adds the `parserOptions` block from `README.md`.
 
