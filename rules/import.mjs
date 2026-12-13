@@ -13,6 +13,9 @@ export default [
       },
     },
     rules: {
+      // it reads a package's types, not its runtime exports: for a CommonJS package (node-mailjet, mailchimp) the
+      // named import it suggests fails in Node ESM, and the default import is the only form that works
+      "import/no-named-as-default-member": "off",
       "import/order": [
         "error",
         {
